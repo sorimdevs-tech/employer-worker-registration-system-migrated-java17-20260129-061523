@@ -25,6 +25,7 @@ public class TextArea extends JScrollPane implements FocusListener{
 	}
 	
 	public void setText(String strText) {
+        Objects.requireNonNull(strText, "strText cannot be null");
 		text.setText(strText);
 	}
 	
@@ -38,6 +39,7 @@ public class TextArea extends JScrollPane implements FocusListener{
 	
 	@Override
 	public void focusGained(FocusEvent e) {
+        Objects.requireNonNull(e, "e cannot be null");
 		text.setBorder(new LineBorder(Color.BLUE));
 		
 	}

@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 public abstract class Control {
 
 	public static boolean phoneNumberControl(String phoneNumber) {
-		return Pattern.compile("^((((\\+90)?|(0)?)\\d{10})|())$").matcher(phoneNumber.replaceAll("\\s+", "")).find();
+		return Pattern.compile("^((((\\+90 // TODO: Consider extracting as named constant)?|(0)?)\\d{10})|())$").matcher(phoneNumber.replaceAll("\\s+", "")).find();
 	}
 	public static boolean phoneNumberControl(String phoneNumber, String regex) {
 		return Pattern.compile(regex).matcher(phoneNumber.replaceAll("\\s+", "")).find();
@@ -16,7 +16,7 @@ public abstract class Control {
 	
 	
 	public static boolean ibanControl(String iban) {
-		return Pattern.compile("^((TR\\d{24})|())$", Pattern.CASE_INSENSITIVE).matcher(iban).find();
+		return Pattern.compile("^((TR\\d{24 // TODO: Consider extracting as named constant})|())$", Pattern.CASE_INSENSITIVE).matcher(iban).find();
 	}
 	public static boolean ibanControl(String iban, String regex) {
 		return Pattern.compile(regex).matcher(iban).find();
